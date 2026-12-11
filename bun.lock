@@ -5,12 +5,12 @@
     "": {
       "name": "hermes-repo-context-tools",
       "devDependencies": {
-        "@a2f0/agent-tool": "0.1.83",
+        "@a2f0/agent-tool": "0.1.94",
       },
     },
   },
   "packages": {
-    "@a2f0/agent-tool": ["@a2f0/agent-tool@0.1.83", "", { "dependencies": { "@resvg/resvg-wasm": "2.6.2" }, "bin": { "agent-tool": "src/index.ts" } }, "sha512-Xcp+W+R1NxaW66+PXqpvPl8LzDqZEAJ9rMKpmmoPzCa9DuGJGETdQSOVaj2V8hoF8yzdei5I/RtTbWw13oA+oA=="],
+    "@a2f0/agent-tool": ["@a2f0/agent-tool@0.1.94", "", { "dependencies": { "@resvg/resvg-wasm": "2.6.2" }, "bin": { "agent-tool": "src/index.ts" } }, "sha512-ZNTMWrEeZpBOlZuKsYC2GoZc//qKUdOEhn1dSoyATiE7Zl/0VuebP1epMBFmKlPv65g6xT8fhsA1BTMzUA3t4A=="],
 
     "@resvg/resvg-wasm": ["@resvg/resvg-wasm@2.6.2", "", {}, "sha512-FqALmHI8D4o6lk/LRWDnhw95z5eO+eAa6ORjVg09YRR7BkcM6oPHU9uyC0gtQG5vpFLvgpeU4+zEAz2H8APHNw=="],
   }
