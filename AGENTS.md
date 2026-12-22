@@ -24,11 +24,14 @@ and `tests/`, the pytest suite, ShellCheck over the hooks, the binary-file
 check, and the managed skill and permission checks. Ruff stands in for Black
 (formatting) and Flake8 (linting); do not add either. Fix a finding rather than
 suppressing it; `pyproject.toml` records the reason for each rule it ignores.
-When Hermes is installed, also run
-`hermes plugins doctor plugin --ci` and `hermes plugins validate plugin`; they
-import the plugin through Hermes's own loader. Validate expects one advisory
-warning: `plugin/identity.py` calls the private
-`agent.skill_utils.is_project_root_trusted`, and `plugin/sync.py` uses
+When a change touches `plugin/` and Hermes is installed, ask the owner before
+also running `hermes plugins doctor plugin --ci` and
+`hermes plugins validate plugin`, which import the plugin through Hermes's own
+loader. They use the real installation: Hermes may download tools into
+`~/.hermes/tools`, even with `HERMES_HOME` set to a scratch directory. Skip them
+for any other change. If the owner has not agreed, do not run them, and say so in
+the PR. Validate expects one advisory warning: `plugin/identity.py` calls the
+private `agent.skill_utils.is_project_root_trusted`, and `plugin/sync.py` uses
 `hermes_cli.config`. Both are imported lazily and fail soft; keep any new use of
 Hermes internals the same way, and prefer documented `ctx` APIs.
 
