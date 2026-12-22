@@ -101,7 +101,9 @@ ShellCheck, and the managed-tooling checks. The pre-push hook runs only the
 quick static checks (Ruff, mypy, and ShellCheck) after the shared push guards;
 CI runs the full suite.
 With Hermes installed, `hermes plugins doctor plugin --ci` and
-`hermes plugins validate plugin` run Hermes's own loader and catalog checks.
+`hermes plugins validate plugin` run Hermes's own loader and catalog checks. They
+use your real installation and may download tools into `~/.hermes/tools`, even
+with `HERMES_HOME` set to a scratch directory.
 
 | Path | Contents |
 | --- | --- |
