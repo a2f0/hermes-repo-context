@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "agentToolVersion": "0.1.118",
+  "agentToolVersion": "0.1.121",
   "scope": "all",
   "claude": {
     "allow": [
@@ -49,6 +49,7 @@
       "Bash(bun run agent-tool proc list *)",
       "Bash(bun run agent-tool perf diff *)",
       "Bash(bun run agent-tool screenshots status *)",
+      "Bash(bun run agent-tool videos status *)",
       "Bash(bun run agent-tool bun install *)",
       "Bash(bun run agent-tool bun update *)",
       "Bash(bun run agent-tool bun remove *)",
@@ -71,6 +72,7 @@
       "Bash(bun run agent-tool pr cancel-runs *)",
       "Bash(bun run agent-tool pr threads reply *)",
       "Bash(bun run agent-tool pr threads resolve *)",
+      "Bash(bun run agent-tool issue open *)",
       "Bash(bun run agent-tool space --ensure *)",
       "Bash(bun run agent-tool repo cleanup *)",
       "Bash(bun run agent-tool checkVersions *)",
@@ -125,6 +127,7 @@
       "Bash(node_modules/.bin/agent-tool proc list *)",
       "Bash(node_modules/.bin/agent-tool perf diff *)",
       "Bash(node_modules/.bin/agent-tool screenshots status *)",
+      "Bash(node_modules/.bin/agent-tool videos status *)",
       "Bash(node_modules/.bin/agent-tool bun install *)",
       "Bash(node_modules/.bin/agent-tool bun update *)",
       "Bash(node_modules/.bin/agent-tool bun remove *)",
@@ -147,6 +150,7 @@
       "Bash(node_modules/.bin/agent-tool pr cancel-runs *)",
       "Bash(node_modules/.bin/agent-tool pr threads reply *)",
       "Bash(node_modules/.bin/agent-tool pr threads resolve *)",
+      "Bash(node_modules/.bin/agent-tool issue open *)",
       "Bash(node_modules/.bin/agent-tool space --ensure *)",
       "Bash(node_modules/.bin/agent-tool repo cleanup *)",
       "Bash(node_modules/.bin/agent-tool checkVersions *)",
@@ -201,6 +205,7 @@
       "Bash(agent-tool proc list *)",
       "Bash(agent-tool perf diff *)",
       "Bash(agent-tool screenshots status *)",
+      "Bash(agent-tool videos status *)",
       "Bash(agent-tool bun install *)",
       "Bash(agent-tool bun update *)",
       "Bash(agent-tool bun remove *)",
@@ -223,6 +228,7 @@
       "Bash(agent-tool pr cancel-runs *)",
       "Bash(agent-tool pr threads reply *)",
       "Bash(agent-tool pr threads resolve *)",
+      "Bash(agent-tool issue open *)",
       "Bash(agent-tool space --ensure *)",
       "Bash(agent-tool repo cleanup *)",
       "Bash(agent-tool checkVersions *)",
@@ -233,10 +239,18 @@
       "Bash(agent-tool solicitOpencodeReview *)",
       "Bash(agent-tool openPr *)"
     ],
-    "ask": []
+    "ask": [],
+    "deny": [
+      "Bash(gh pr merge)",
+      "Bash(gh pr merge *)",
+      "Bash(npm publish)",
+      "Bash(npm publish *)",
+      "Bash(bun publish)",
+      "Bash(bun publish *)"
+    ]
   },
   "codex": {
     "file": ".codex/rules/agent-tool.rules",
-    "sha256": "0ef35f397fc20ed2da6968a2bf8a7e0b0fd7ebfa1ea462e9da760d5d1f7bfcb1"
+    "sha256": "f78e17e610091a7a749ceb03c5f823e234c5e7d56f696cdf54c239b12b21ba75"
   }
 }

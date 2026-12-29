@@ -60,6 +60,12 @@
   "pr": {
     "rejectClaudeBranding": true
   },
+  "skills": {
+    "profiles": [
+      "core",
+      "code"
+    ]
+  },
   "pushGate": {
     "steps": [
       {
