@@ -1,15 +1,16 @@
 # Repository guidance
 
-Read `README.md` before changing the plugin. Resolve GitHub identity with
+Read `README.md` before changing the plugin. Resolve GitHub identity via
 `gh repo view --json nameWithOwner`, work on feature branches, preserve
-unrelated edits, and keep guidance here (no `CLAUDE.md`).
+unrelated edits, never force-push or alter branch protection, and keep guidance
+here (no `CLAUDE.md`).
 
 ## Setup and validation
 
 `.mise.toml` pins Bun, uv, and ShellCheck with a format-4 `mise.lock`
-(`mise lock` to update; bump CI's `jdx/mise-action` pin, `>= 2026.11.1`, before
-raising lock format). Put `~/.local/share/mise/installs/...` first on `PATH`
-instead of `mise trust`. Install:
+(`mise lock` updates it; bump CI's `jdx/mise-action` `version` input,
+`>= 2026.11.1`, before raising lock format). Put `~/.local/share/mise/installs/...`
+first on `PATH` instead of `mise trust`. Install:
 
 ```sh
 bun install --frozen-lockfile && uv sync --frozen && bun run hooks:install
@@ -23,17 +24,16 @@ commit its generated changes unmodified.
 For `plugin/` changes with Hermes installed, **ask the owner** before running
 `hermes plugins doctor plugin --ci` or `hermes plugins validate plugin` (skip
 otherwise; note in the PR if skipped): both use the real install and may
-download into `~/.hermes/tools` even with a scratch `HERMES_HOME`. Validate
-expects one advisory warning for lazy, fail-soft imports of private Hermes
-internals (`agent.skill_utils.is_project_root_trusted`, `hermes_cli.config`);
-keep new internal imports the same way, preferring `ctx` APIs.
+download into `~/.hermes/tools` even with a scratch `HERMES_HOME`. Validate expects one advisory warning for lazy, fail-soft private Hermes imports
+(`agent.skill_utils.is_project_root_trusted`, `hermes_cli.config`); keep new
+ones the same way and prefer `ctx` APIs.
 
 **Never** run `hermes repo-context sync --apply` or `claude-memory --apply` to
 validate—they mutate real Hermes config and Claude Code memory (use `show`, or
 dry runs without `--apply`).
 
-Bump `plugin/plugin.yaml` `version` for user-facing changes (for
-`hermes plugins update repo-context`); there is no package release or deploy
+Bump `plugin/plugin.yaml` `version` for user-facing changes
+(`hermes plugins update repo-context`); there is no package release or deploy
 workflow.
 
 ## Output capture
